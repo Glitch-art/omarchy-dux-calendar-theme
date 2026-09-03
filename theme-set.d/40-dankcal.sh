@@ -31,16 +31,25 @@ if [[ -z ${primary_background:-} || -z ${primary_foreground:-} ]]; then
     awk -v color="$1" '$1 == color && /=/ {
       if (match($0, /#([0-9a-fA-F]{6})/)) { print substr($0, RSTART+1, 6); exit } }' "$COLORS"
   }
+  # pick A B: theme value under its semantic name first, then its colorN
+  # alias. Not every colors.toml spells both (e.g. tokyo-night has red but
+  # no literal color1; whitegold has both).
+  pick() {
+    local v
+    v=$(extract_color "$1")
+    [[ -n $v ]] || v=$(extract_color "$2")
+    printf '%s' "$v"
+  }
   primary_foreground=$(extract_color foreground)
   primary_background=$(extract_color background)
-  accent=$(extract_color accent)
-  muted=$(extract_color muted)
+  accent=$(pick accent color4)
+  muted=$(pick muted color8)
   selection_background=$(extract_color selection_background)
-  normal_red=$(extract_color color1)
-  normal_green=$(extract_color color2)
-  normal_yellow=$(extract_color color3)
-  normal_blue=$(extract_color color4)
-  normal_magenta=$(extract_color color5)
+  normal_red=$(pick red color1)
+  normal_green=$(pick green color2)
+  normal_yellow=$(pick yellow color3)
+  normal_blue=$(pick blue color4)
+  normal_magenta=$(pick magenta color5)
   bright_black=$(extract_color color8)
 fi
 
@@ -50,7 +59,8 @@ fi
 # Accent/muted have no runner export; prefer the theme's own values.
 accent=${accent:-${normal_blue:-}}
 muted=${muted:-${bright_black:-}}
-selection_background=${selection_background:-${normal_blue:-}}
+selection_background=${selection_background:-$(extract_color selection)}
+selection_background=${selection_background:-${muted:-${normal_blue:-}}}
 [[ -n $accent && -n $muted ]] || error "could not resolve accent/muted"
 
 # mix $1 $2 $3: lerp two bare-hex colors $3 percent toward $2 (Omarchy `mix`).
