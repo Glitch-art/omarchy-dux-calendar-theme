@@ -2,6 +2,8 @@
 
 DankCalendar (`dcal`) follows your **Omarchy** theme live. A `theme-set` hook regenerates dcal's custom theme file from the active Omarchy `colors.toml` on every `omarchy theme set` — dcal watches that file and repaints instantly, no restart needed.
 
+> Tested with DankCalendar v1.6.0 on Omarchy 4 (dark: tokyo-night, light: whitegold).
+
 ## Requirements
 
 - [Omarchy](https://omarchy.org/) 4 (Quattro; pre-Quattro paths also supported)
