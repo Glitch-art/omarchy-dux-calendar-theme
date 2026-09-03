@@ -10,7 +10,7 @@ DankCalendar (`dcal`) follows your **Omarchy** theme live. A `theme-set` hook re
 
 ## Install
 
-### Instalación con `omarchy hook install` (recomendado)
+### Install with `omarchy hook install` (recommended)
 
 The native Omarchy way — transparent, one hook, nothing else:
 
@@ -37,7 +37,7 @@ Finally generate the theme file for the current theme:
 ~/.config/omarchy/hooks/theme-set.d/40-dankcal.sh "$(cat ~/.local/state/omarchy/current/theme.name)"
 ```
 
-### Instalador automático (alternativa)
+### Automatic installer (alternative)
 
 Does the above for you (hook + pointer with backup + first generation), idempotently:
 
