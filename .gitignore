@@ -1,0 +1,8 @@
+# Never commit dcal user data (events, accounts, credentials, settings).
+ui-settings.json
+*.bak.*
+*.db*
+*.db-shm
+*.db-wal
+# OS noise.
+.DS_Store
