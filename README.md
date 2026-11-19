@@ -4,6 +4,12 @@ DankCalendar (`dcal`) follows your **Omarchy** theme live. A `theme-set` hook re
 
 > Tested with DankCalendar v1.6.0 on Omarchy 4 (dark: tokyo-night, light: whitegold).
 
+## Preview
+
+| Light | Dark |
+|---|---|
+| ![DankCalendar with a light Omarchy theme](assets/screenshots/dankcalendar-light.png) | ![DankCalendar with a dark Omarchy theme](assets/screenshots/dankcalendar-dark.png) |
+
 ## Requirements
 
 - [Omarchy](https://omarchy.org/) 4 (Quattro; pre-Quattro paths also supported)
