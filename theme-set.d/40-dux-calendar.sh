@@ -1,5 +1,5 @@
 #!/bin/bash
-# 40-dankcal.sh — sync the active Omarchy palette to DankCalendar (dcal).
+# 40-dux-calendar.sh — sync the active Omarchy palette to Dux Calendar (dcal).
 #
 # Runs on every `omarchy theme set` with the theme slug in $1.
 # Writes ~/.config/dankcal/omarchy-theme.json ({dark, light}); dcal watches
@@ -12,7 +12,7 @@ declare -F success >/dev/null || success() { echo -e "\e[32m[SUCCESS]\e[0m $1"; 
 declare -F skipped >/dev/null || skipped() { echo -e "\033[0;34m[SKIPPED]\e[0m $1 not found. Skipping.."; exit 0; }
 declare -F error >/dev/null || error() { echo -e "\e[31m[ERROR]\e[0m $1" >&2; exit 1; }
 
-command -v dcal >/dev/null 2>&1 || skipped "DankCalendar"
+command -v dcal >/dev/null 2>&1 || skipped "Dux Calendar"
 command -v jq >/dev/null 2>&1 || skipped "jq"
 
 THEME_SLUG="${1:-unknown}"
@@ -102,5 +102,5 @@ jq -n \
   && mv "$tmp" "$DCAL_THEME_FILE" \
   || error "could not write $DCAL_THEME_FILE"
 
-success "DankCalendar theme updated (Omarchy $THEME_SLUG)!"
+success "Dux Calendar theme updated (Omarchy $THEME_SLUG)!"
 exit 0

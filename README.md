@@ -1,19 +1,22 @@
-# omarchy-dankcalendar-theme
+# omarchy-dux-calendar-theme
 
-DankCalendar (`dcal`) follows your **Omarchy** theme live. A `theme-set` hook regenerates dcal's custom theme file from the active Omarchy `colors.toml` on every `omarchy theme set` — dcal watches that file and repaints instantly, no restart needed.
+Dux Calendar (`dcal`) follows your **Omarchy** theme live. A `theme-set` hook regenerates dcal's custom theme file from the active Omarchy `colors.toml` on every `omarchy theme set` — dcal watches that file and repaints instantly, no restart needed.
 
-> Tested with DankCalendar v1.6.0 on Omarchy 4 (dark: tokyo-night, light: whitegold).
+> Tested with Dux Calendar v2.1.2 on Omarchy 4 (dark: tokyo-night, light: whitegold).
+
+The binary is still `dcal` and the config directory is still
+`~/.config/dankcal`, both unchanged upstream, so nothing moves on your disk.
 
 ## Preview
 
 | Light | Dark |
 |---|---|
-| ![DankCalendar with a light Omarchy theme](assets/screenshots/dankcalendar-light.png) | ![DankCalendar with a dark Omarchy theme](assets/screenshots/dankcalendar-dark.png) |
+| ![Dux Calendar with a light Omarchy theme](assets/screenshots/dux-calendar-light.png) | ![Dux Calendar with a dark Omarchy theme](assets/screenshots/dux-calendar-dark.png) |
 
 ## Requirements
 
 - [Omarchy](https://omarchy.org/) 4 (Quattro; pre-Quattro paths also supported)
-- [DankCalendar](https://github.com/AvengeMedia/dankcalendar) (`dcal`, e.g. the `dankcalendar-bin` AUR package)
+- [Dux Calendar](https://github.com/duxlabs-dev/dux-calendar) (`dcal`, e.g. the `dux-calendar-bin` AUR package)
 - `jq`
 
 ## Install
@@ -23,9 +26,9 @@ DankCalendar (`dcal`) follows your **Omarchy** theme live. A `theme-set` hook re
 The native Omarchy way — transparent, one hook, nothing else:
 
 ```bash
-git clone https://github.com/Glitch-art/omarchy-dankcalendar-theme.git
-cd omarchy-dankcalendar-theme
-omarchy hook install theme-set theme-set.d/40-dankcal.sh
+git clone https://github.com/Glitch-art/omarchy-dux-calendar-theme.git
+cd omarchy-dux-calendar-theme
+omarchy hook install theme-set theme-set.d/40-dux-calendar.sh
 ```
 
 Then do the one-time pointer step (tells dcal where to look — once, never again).
@@ -42,7 +45,7 @@ Either re-run the hook once via install (see below), or edit
 Finally generate the theme file for the current theme:
 
 ```bash
-~/.config/omarchy/hooks/theme-set.d/40-dankcal.sh "$(cat ~/.local/state/omarchy/current/theme.name)"
+~/.config/omarchy/hooks/theme-set.d/40-dux-calendar.sh "$(cat ~/.local/state/omarchy/current/theme.name)"
 ```
 
 ### Automatic installer (alternative)
@@ -50,8 +53,8 @@ Finally generate the theme file for the current theme:
 Does the above for you (hook + pointer with backup + first generation), idempotently:
 
 ```bash
-git clone https://github.com/Glitch-art/omarchy-dankcalendar-theme.git
-cd omarchy-dankcalendar-theme
+git clone https://github.com/Glitch-art/omarchy-dux-calendar-theme.git
+cd omarchy-dux-calendar-theme
 ./install.sh
 ```
 
@@ -61,7 +64,7 @@ To remove everything it added: `./uninstall.sh` (keeps the pointer;
 ## How it works
 
 1. `omarchy theme set <name>` fires the `theme-set` hook with the theme slug in `$1`.
-2. `40-dankcal.sh` resolves the active palette (`colors.toml`, Quattro path first,
+2. `40-dux-calendar.sh` resolves the active palette (`colors.toml`, Quattro path first,
    legacy second) and writes `~/.config/dankcal/omarchy-theme.json` as
    `{dark, light}` (same palette in both, so portal light/dark mismatches can't
    desync it). Writes are atomic (tmp + move).

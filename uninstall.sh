@@ -9,11 +9,12 @@
 
 set -e
 
-HOOK_DST="$HOME/.config/omarchy/hooks/theme-set.d/40-dankcal.sh"
+HOOK_DST="$HOME/.config/omarchy/hooks/theme-set.d/40-dux-calendar.sh"
+LEGACY_HOOK="$HOME/.config/omarchy/hooks/theme-set.d/40-dankcal.sh"
 DCAL_THEME_FILE="$HOME/.config/dankcal/omarchy-theme.json"
 DCAL_SETTINGS="$HOME/.config/dankcal/ui-settings.json"
 
-rm -f "$HOOK_DST" "$DCAL_THEME_FILE"
+rm -f "$HOOK_DST" "$LEGACY_HOOK" "$DCAL_THEME_FILE"
 echo "removed hook and generated theme file"
 
 if [[ ${1:-} == "--revert-pointer" ]]; then
